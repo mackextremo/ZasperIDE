@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101019">
+  <title>ZasperIDE</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">Z</div>
+      <div>
+        <strong>ZasperIDE</strong>
+        <small>Mobile Development</small>
+      </div>
+    </div>
+    <button id="saveBtn" class="icon-button" aria-label="Salvar">↓</button>
+  </header>
+
+  <main class="app">
+    <section id="editorPage" class="page active">
+      <div class="toolbar">
+        <select id="language" aria-label="Linguagem">
+          <option value="javascript">JavaScript</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="python">Python</option>
+          <option value="lua">Lua</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="java">Java</option>
+        </select>
+        <button id="newFile" class="secondary-button">+ Arquivo</button>
+      </div>
+
+      <div class="file-tab">
+        <span id="currentFile">main.js</span>
+        <span class="file-dot"></span>
+      </div>
+
+      <div id="editor"></div>
+
+      <div class="runbar">
+        <span id="connectionStatus">Verificando backend...</span>
+        <button id="runBtn" class="run-button">▶ Executar</button>
+      </div>
+    </section>
+
+    <section id="filesPage" class="page">
+      <div class="page-heading">
+        <h2>Arquivos</h2>
+        <button id="newFile2" class="secondary-button">+ Novo</button>
+      </div>
+      <div id="fileList" class="file-list"></div>
+    </section>
+
+    <section id="previewPage" class="page">
+      <div class="page-heading">
+        <h2>Preview</h2>
+        <button id="refreshPreview" class="secondary-button">Atualizar</button>
+      </div>
+      <iframe id="preview" title="Preview do projeto"></iframe>
+    </section>
+
+    <section id="consolePage" class="page">
+      <div class="page-heading">
+        <h2>Console</h2>
+        <button id="clearConsole" class="secondary-button">Limpar</button>
+      </div>
+      <pre id="consoleOutput">ZasperIDE pronto.</pre>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="editorPage">
+      <span>⌘</span><small>Editor</small>
+    </button>
+    <button class="nav-item" data-page="filesPage">
+      <span>▤</span><small>Arquivos</small>
+    </button>
+    <button class="nav-item" data-page="previewPage">
+      <span>◫</span><small>Preview</small>
+    </button>
+    <button class="nav-item" data-page="consolePage">
+      <span>▣</span><small>Console</small>
+    </button>
+  </nav>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

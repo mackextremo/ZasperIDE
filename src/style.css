@@ -1,0 +1,282 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #101019;
+  color: #f1f0fa;
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: #101019;
+  overflow: hidden;
+}
+
+button, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #171722;
+  border-bottom: 1px solid #292938;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #9167ff, #6542cf);
+}
+
+.brand strong, .brand small {
+  display: block;
+}
+
+.brand strong {
+  font-size: 15px;
+}
+
+.brand small {
+  color: #9290a8;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.icon-button, .secondary-button {
+  border: 1px solid #343347;
+  background: #222231;
+  color: #e9e6fa;
+  border-radius: 10px;
+  padding: 9px 13px;
+}
+
+.app {
+  height: calc(100dvh - 132px);
+  overflow: hidden;
+}
+
+.page {
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.page.active {
+  display: flex;
+}
+
+.toolbar {
+  height: 52px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolbar select {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  background: #20202e;
+  color: white;
+  border: 1px solid #343347;
+  border-radius: 9px;
+  padding: 0 10px;
+}
+
+.file-tab {
+  height: 36px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #191925;
+  border-top: 1px solid #292938;
+  border-bottom: 1px solid #292938;
+  color: #c7c2dd;
+  font-size: 12px;
+}
+
+.file-dot {
+  width: 6px;
+  height: 6px;
+  background: #9271ff;
+  border-radius: 50%;
+}
+
+#editor {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #101019;
+}
+
+.cm-editor {
+  height: 100%;
+  font-size: 13px;
+}
+
+.cm-editor .cm-scroller {
+  overflow: auto;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+.cm-gutters {
+  background: #14141f !important;
+  border: none !important;
+}
+
+.runbar {
+  min-height: 58px;
+  padding: 9px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #292938;
+  background: #171722;
+}
+
+#connectionStatus {
+  color: #9996ac;
+  font-size: 11px;
+}
+
+.run-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 19px;
+  background: #8058ed;
+  color: white;
+  font-weight: 700;
+}
+
+.run-button:disabled {
+  opacity: .55;
+}
+
+.bottom-nav {
+  height: 68px;
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  justify-content: space-around;
+  background: #171722;
+  border-top: 1px solid #292938;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: #89869f;
+}
+
+.nav-item span {
+  font-size: 19px;
+}
+
+.nav-item small {
+  font-size: 10px;
+}
+
+.nav-item.active {
+  color: #ae91ff;
+}
+
+.page-heading {
+  min-height: 58px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292938;
+}
+
+.page-heading h2 {
+  font-size: 17px;
+}
+
+.file-list {
+  padding: 12px;
+  overflow: auto;
+}
+
+.file-list button {
+  width: 100%;
+  text-align: left;
+  padding: 15px;
+  margin-bottom: 7px;
+  color: #e7e4f5;
+  background: #1c1c29;
+  border: 1px solid #303043;
+  border-radius: 10px;
+}
+
+.file-list button.active {
+  border-color: #8058ed;
+  background: #262037;
+}
+
+#preview {
+  width: 100%;
+  flex: 1;
+  border: 0;
+  background: white;
+}
+
+#consoleOutput {
+  flex: 1;
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  color: #c9c5df;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.6 monospace;
+}
+
+@media (min-width: 700px) {
+  .app {
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .topbar {
+    padding-inline: max(16px, calc((100vw - 900px) / 2));
+  }
+}
